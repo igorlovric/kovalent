@@ -2,7 +2,7 @@
 'use strict';
 
 // The first two numbers are the author's call; the last one goes up with every saved change.
-const VERSION = '1.0.3';
+const VERSION = '1.0.5';
 
 const $ = id => document.getElementById(id);
 const DIRS = { U: [0, -1], R: [1, 0], D: [0, 1], L: [-1, 0] };
@@ -184,6 +184,8 @@ function makeMolecule(level) {
 
 const enamel = new THREE.MeshPhysicalMaterial({ color: '#ffffff', roughness: 0.55, clearcoat: 0.15, clearcoatRoughness: 0.4 });
 const ceramic = new THREE.MeshPhysicalMaterial({ color: '#ffffff', roughness: 0.38, clearcoat: 0.8, clearcoatRoughness: 0.12 });
+const matte = new THREE.MeshStandardMaterial({ color: '#ffffff', roughness: 0.9, envMapIntensity: 0.45 });
+const tableGeo = new THREE.RoundedBoxGeometry(0.975, 0.12, 0.975, 1, 0.03);
 const tileGeo = new THREE.RoundedBoxGeometry(0.975, 0.12, 0.975, 2, 0.03);
 const wallGeo = new THREE.RoundedBoxGeometry(0.985, WALL_H + 0.12, 0.985, 4, 0.085);
 let boardGroup;
@@ -194,10 +196,12 @@ function buildBoard(level) {
     boardGroup.traverse(o => o.isInstancedMesh && o.dispose());
   }
   boardGroup = new THREE.Group();
-  const floor = [], walls = [], open = (x, y) => level.map[y]?.[x] === '.';
-  for (let y = 0; y < level.h; y++) for (let x = 0; x < level.w; x++) {
+  const floor = [], walls = [], table = [], open = (x, y) => level.map[y]?.[x] === '.';
+  // the board stands on a table of darker tiles that fills the screen
+  for (let y = -16; y < level.h + 13; y++) for (let x = -16; x < level.w + 16; x++) {
     if (open(x, y)) floor.push([x, y]);
     else if ([-1, 0, 1].some(i => [-1, 0, 1].some(j => open(x + i, y + j)))) walls.push([x, y]);
+    else table.push([x, y]);
   }
   const mat = new THREE.Matrix4(), col = new THREE.Color();
   const place = (list, geo, material, yy, tint) => {
@@ -210,6 +214,11 @@ function buildBoard(level) {
     mesh.frustumCulled = false;
     boardGroup.add(mesh);
   };
+  const near = new THREE.Color(), far = new THREE.Color('#0b2321');
+  place(table, tableGeo, matte, -0.09, (x, y) => {      // darker away from the board
+    const away = Math.hypot(Math.max(0, -x, x - level.w + 1), Math.max(0, -y, y - level.h + 1));
+    return near.set((x + y) & 1 ? '#153f39' : '#12372f').lerp(far, Math.min(1, away / 9));
+  });
   place(floor, tileGeo, enamel, -0.06, (x, y) => (x + y) % 2 ? '#2f7a70' : '#296c63');
   // slight glaze variation, always the same for a given cell
   place(walls, wallGeo, ceramic, (WALL_H - 0.12) / 2, (x, y) => ['#eee3c8', '#e9dcbd', '#f1e8d1'][(x * 7 + y * 13) % 3]);
@@ -391,16 +400,24 @@ function gameTexts() {
   $('goal').setAttribute('aria-label', T.goalLabel(nameOf(G.level)));
   $('hint').textContent = T[G.hint] ?? '';
 }
+function drawClock() {
+  $('clock').firstChild.style.transform = `scaleX(${G.mode === 'demo' ? 1 : Math.max(0, 1 - G.time / limitOf(G.level))})`;
+}
 function hud() {
+  drawClock();
   $('moves').textContent = G.moves;
   $('best').textContent = save.best[G.level.id]?.moves ?? T.none;
   const left = limitOf(G.level) - G.time;
   $('time').textContent = clock(save.timed && G.mode !== 'demo' ? Math.max(0, Math.ceil(left)) : G.time);
-  $('time').classList.toggle('low', save.timed && G.mode === 'play' && left <= 15);
+  const low = save.timed && G.mode === 'play' && left <= 15;
+  $('time').classList.toggle('low', low);
+  $('clock').classList.toggle('low', low);
+  $('clock').hidden = !save.timed;
   $('undo').disabled = !G.history.length || G.mode !== 'play';
   $('restart').disabled = G.mode === 'won';
   $('demo').disabled = G.mode === 'won' || G.mode === 'lost';
-  $('demo').textContent = G.mode === 'demo' ? T.stop : T.showSolution;
+  $('demo').lastChild.textContent = G.mode === 'demo' ? T.stop : T.showSolution;
+  $('demo').querySelector('use').setAttribute('href', G.mode === 'demo' ? '#i-stop' : '#i-solution');
   $('gameSettings').disabled = !['play', 'demo'].includes(G.mode);
 }
 
@@ -529,14 +546,14 @@ function finish() {
   later(1000, () => {
     if (wasDemo) {
       return dialog(T.demoTitle, T.demoText(T.count(parOf(L))), '',
-        T.tryLevel, () => reset(), T.allLevels, openMenu);
+        T.tryLevel, () => reset(), T.home, openMenu);
     }
     const d = G.moves - parOf(L), count = T.count(G.moves);
     const verdict = d < 0 ? T.better(count) : d === 0 ? T.equal(count) : T.worse(count, parOf(L));
     const last = G.index === levels.length - 1;
     dialog(`${nameOf(L)}, ${formulaHTML(L.formula)}`, L.fact[save.lang],
       verdict + (record ? ` ${T.record}` : ''),
-      last ? T.allLevels : T.nextLevel, last ? openMenu : () => openLevel(G.index + 1), T.replay, () => reset());
+      last ? T.home : T.nextLevel, last ? openMenu : () => openLevel(G.index + 1), T.replay, () => reset());
   });
 }
 function lose() {
@@ -846,6 +863,7 @@ function step(dt) {
   if (G.started && !$('settings').open && (G.mode === 'play' || G.mode === 'demo')) {
     const before = Math.floor(G.time);
     G.time += dt;
+    drawClock();
     if (Math.floor(G.time) !== before) {
       const left = limitOf(G.level) - Math.floor(G.time);
       if (save.timed && G.mode === 'play') {
@@ -882,3 +900,6 @@ setLanguage(save.lang);
 openMenu();
 for (const type of ['pointerup', 'keydown']) addEventListener(type, () => { if (navigator.userActivation?.isActive ?? true) Music.start(); });
 requestAnimationFrame(loop);
+
+// installed or opened from the web, the game also works offline
+if (location.protocol !== 'file:') navigator.serviceWorker?.register('sw.js').catch(() => {});

@@ -6,17 +6,29 @@
 <meta name="theme-color" content="#143633">
 <title>Kovalent</title>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><path d='M7 21 16 11 25 21' stroke='%23d9d4c4' stroke-width='4' fill='none'/><circle cx='16' cy='11' r='8' fill='%23c8321f'/><circle cx='6' cy='23' r='5' fill='%23f3ecd8'/><circle cx='26' cy='23' r='5' fill='%23f3ecd8'/></svg>">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body class="in-menu">
+<svg hidden>
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M3.5 11.5 12 4l8.5 7.5M6 9.5V20h4.5v-5.5h3V20H18V9.5"/></symbol>
+  <symbol id="i-undo" viewBox="0 0 24 24"><path d="M8.5 4.5 4 9l4.5 4.5M4.5 9H14a5.5 5.5 0 0 1 0 11h-4"/></symbol>
+  <symbol id="i-restart" viewBox="0 0 24 24"><path d="M19.5 12a7.5 7.5 0 1 1-2.2-5.3L20 9.2M20 4v5.2h-5.2"/></symbol>
+  <symbol id="i-solution" viewBox="0 0 24 24"><path d="M9 17.5c0-2.5-3-3.7-3-7.5a6 6 0 0 1 12 0c0 3.8-3 5-3 7.5zM9.5 21h5"/></symbol>
+  <symbol id="i-stop" viewBox="0 0 24 24"><rect x="6.5" y="6.5" width="11" height="11" rx="1.5"/></symbol>
+  <symbol id="i-settings" viewBox="0 0 24 24"><path d="M4 7h9m5 0h2M4 17h2m5 0h9"/><circle cx="15.5" cy="7" r="2.5"/><circle cx="8.5" cy="17" r="2.5"/></symbol>
+  <symbol id="i-about" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 11.5V16M12 8v.1"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></symbol>
+</svg>
 <canvas id="gl" aria-hidden="true"></canvas>
 
 <main id="menu">
   <div class="top">
     <p id="progress"></p>
     <div class="row">
-      <button id="openAbout" data-text="about"></button>
-      <button id="menuSettings" data-text="settings"></button>
+      <button id="openAbout"><svg class="icon" aria-hidden="true"><use href="#i-about"/></svg><span data-text="about"></span></button>
+      <button id="menuSettings"><svg class="icon" aria-hidden="true"><use href="#i-settings"/></svg><span data-text="settings"></span></button>
     </div>
   </div>
   <div class="intro">
@@ -28,31 +40,34 @@
     <p id="pickLevel"></p>
     <h2 id="pickName"></h2>
     <p id="pickInfo"></p>
-    <button id="play" class="primary" data-text="play"></button>
+    <button id="play" class="primary"><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg><span data-text="play"></span></button>
   </div>
   <ol id="levels"></ol>
 </main>
 
 <main id="game">
   <aside>
-    <button id="back" data-text="allLevels"></button>
+    <button id="back"><svg class="icon" aria-hidden="true"><use href="#i-home"/></svg><span data-text="home"></span></button>
     <div class="title"><p id="lvl"></p><h2 id="name"></h2></div>
-    <canvas id="goal" role="img"></canvas>
-    <dl>
-      <div><dt data-text="moves"></dt><dd id="moves">0</dd></div>
-      <div><dt data-text="target"></dt><dd id="par"></dd></div>
-      <div><dt data-text="best"></dt><dd id="best"></dd></div>
-      <div><dt data-text="time"></dt><dd id="time"></dd></div>
-    </dl>
+    <div class="card">
+      <canvas id="goal" role="img"></canvas>
+      <dl>
+        <div class="big"><dt data-text="moves"></dt><dd id="moves">0</dd></div>
+        <div class="big"><dt data-text="time"></dt><dd id="time"></dd></div>
+        <div><dt data-text="target"></dt><dd id="par"></dd></div>
+        <div><dt data-text="best"></dt><dd id="best"></dd></div>
+      </dl>
+      <div id="clock"><i></i></div>
+    </div>
+    <p class="keys" data-text="keys"></p>
   </aside>
   <div id="stage"><p id="hint" role="status"></p></div>
   <nav>
-    <button id="undo" data-text="undo"></button>
-    <button id="restart" data-text="restart"></button>
-    <button id="demo"></button>
-    <button id="gameSettings" data-text="settings"></button>
+    <button id="undo"><svg class="icon" aria-hidden="true"><use href="#i-undo"/></svg><span data-text="undo"></span></button>
+    <button id="restart"><svg class="icon" aria-hidden="true"><use href="#i-restart"/></svg><span data-text="restart"></span></button>
+    <button id="demo"><svg class="icon" aria-hidden="true"><use href="#i-solution"/></svg><span></span></button>
+    <button id="gameSettings"><svg class="icon" aria-hidden="true"><use href="#i-settings"/></svg><span data-text="settings"></span></button>
   </nav>
-  <p class="keys" data-text="keys"></p>
 </main>
 
 <section id="dialog" role="dialog" aria-labelledby="dTitle" hidden>

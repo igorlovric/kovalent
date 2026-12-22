@@ -33,7 +33,11 @@ It starts simple, with the three atoms of water. By the time you reach the twelv
 | Push it | Drag it in the direction you want | Arrow keys |
 | Undo a move | **Undo** | `Z` or `Backspace` |
 | Restart the level | **Restart** | `R` |
-| Back to all levels | **All levels** | `Esc` |
+| Back to the home screen | **Home** | `Esc` |
+
+## Install it on your phone
+
+Open the [game](https://igorlovric.github.io/kovalent/) in Chrome on Android and choose **Install app** or **Add to Home screen** from the menu. It then opens like any other app, and works offline.
 
 ## Run it on your computer
 
@@ -50,6 +54,7 @@ Kovalent is plain HTML, CSS and JavaScript. The only library is [three.js](https
 | `js/i18n.js` | Interface texts |
 | `js/music.js` | The music, written as notes and chords |
 | `js/sound.js` | Sound effects |
+| `manifest.webmanifest`, `sw.js` | Installing the game and playing it offline |
 
 To add a language, translate one block in `js/i18n.js` and add the same language code to the names and facts in `js/levels.js`. A button for it appears in the settings automatically.
 
