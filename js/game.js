@@ -2,7 +2,7 @@
 'use strict';
 
 // The first two numbers are the author's call; the last one goes up with every saved change.
-const VERSION = '1.0.5';
+const VERSION = '1.0.6';
 
 const $ = id => document.getElementById(id);
 const DIRS = { U: [0, -1], R: [1, 0], D: [0, 1], L: [-1, 0] };
@@ -17,7 +17,9 @@ const ELEMENTS = {
   O:  { color: '#c9230f', ink: '#fff6e6', r: 0.325 },
   N:  { color: '#1c46c8', ink: '#fff6e6', r: 0.325 },
   Cl: { color: '#4fae2c', ink: '#0d2607', r: 0.335 },
-  S:  { color: '#f0bd1b', ink: '#33260a', r: 0.335 }
+  S:  { color: '#f0bd1b', ink: '#33260a', r: 0.335 },
+  F:  { color: '#86d8e8', ink: '#0b3640', r: 0.315 },
+  P:  { color: '#e8731a', ink: '#2b1202', r: 0.335 }
 };
 
 /* ================= levels and rules ================= */
@@ -359,6 +361,14 @@ function tween(ms, step, done) { tweens.push({ t: 0, ms: CALM ? Math.min(ms, 120
 const later = (ms, fn) => tweens.push({ t: 0, ms, step() {}, done: fn });
 
 const parOf = level => level.solution.length;
+// 1 easy, 2 medium, 3 hard, 4 expert
+const difficultyOf = level => 1 + [8, 15, 22].filter(n => parOf(level) > n).length;
+function showDifficulty(el, level) {
+  const n = difficultyOf(level);
+  el.className = `difficulty d${n}`;
+  el.innerHTML = '<i></i>'.repeat(4);
+  el.append(T.difficulty[n - 1]);
+}
 const limitOf = level => Math.ceil((45 + parOf(level) * 7) / 15) * 15;
 const clock = s => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
 const formulaHTML = f => f.replace(/\d+/g, '<sub>$&</sub>');
@@ -397,6 +407,7 @@ function reset(mode = 'play') {
 function gameTexts() {
   $('lvl').textContent = T.level(G.index + 1, levels.length);
   $('name').textContent = nameOf(G.level);
+  showDifficulty($('difficulty'), G.level);
   $('goal').setAttribute('aria-label', T.goalLabel(nameOf(G.level)));
   $('hint').textContent = T[G.hint] ?? '';
 }
@@ -620,18 +631,20 @@ function menuTexts() {
   $('howTo').hidden = solved > 0;
   $('pickLevel').textContent = T.level(chosen + 1, levels.length);
   $('pickName').textContent = nameOf(l);
+  showDifficulty($('pickDifficulty'), l);
   $('pickInfo').textContent = b ? T.pickSolved(T.count(b.moves), parOf(l)) : T.pickTarget(T.count(parOf(l)));
   levels.forEach((l, i) => {
     const li = $('levels').children[i], card = li.firstChild;
     li.className = save.best[l.id] ? 'done' : '';
     card.toggleAttribute('aria-current', i === chosen);
     card.querySelector('span').textContent = `${i + 1}. ${nameOf(l)}`;
+    showDifficulty(card.lastChild, l);
   });
 }
 function buildMenu() {
   levels.forEach((l, i) => {
     const li = document.createElement('li'), b = document.createElement('button'), c = document.createElement('canvas');
-    b.append(c, document.createElement('span')); li.append(b); $('levels').append(li);
+    b.append(c, document.createElement('span'), document.createElement('small')); li.append(b); $('levels').append(li);
     b.onclick = () => { if (i === chosen) openLevel(i); else { choose(i); Sound.pick(); } };
     snapshot(l, c, 120, 80, 27);
   });

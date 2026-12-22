@@ -10,13 +10,13 @@ A puzzle game about sliding atoms into molecules, in 3D, right in your browser.
 
 Push an atom and it slides until it hits a wall or another atom. It cannot stop halfway, so the walls and the other atoms are your only brakes. Arrange all the atoms into the molecule shown beside the board and the level is solved.
 
-It starts simple, with the three atoms of water. By the time you reach the twelve atoms of benzene, you will be planning many moves ahead.
+It starts simple, with the three atoms of water. By the time you reach the fourteen atoms of butane, you will be planning many moves ahead.
 
-![Level 13, sulfuric acid, with the possible moves of the selected atom marked on the board](images/level.jpg)
+![Level 18, sulfuric acid, with the possible moves of the selected atom marked on the board](images/level.jpg)
 
 ## What's inside
 
-- 24 levels, from water to benzene, all unlocked from the start and all proven solvable
+- 40 levels in four difficulties, from easy to expert, all unlocked from the start and all proven solvable
 - A target number of moves for every level, and your personal best to beat
 - A short fact about each molecule you build
 - A countdown clock, which you can turn off
