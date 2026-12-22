@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#143633">
+<title>Kovalent</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><path d='M7 21 16 11 25 21' stroke='%23d9d4c4' stroke-width='4' fill='none'/><circle cx='16' cy='11' r='8' fill='%23c8321f'/><circle cx='6' cy='23' r='5' fill='%23f3ecd8'/><circle cx='26' cy='23' r='5' fill='%23f3ecd8'/></svg>">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body class="in-menu">
+<canvas id="gl" aria-hidden="true"></canvas>
+
+<main id="menu">
+  <div class="top">
+    <p id="progress"></p>
+    <div class="row">
+      <button id="openAbout" data-text="about"></button>
+      <button id="menuSettings" data-text="settings"></button>
+    </div>
+  </div>
+  <div class="intro">
+    <h1>Kovalent</h1>
+    <p id="howTo" data-text="intro"></p>
+  </div>
+  <div id="hero"></div>
+  <div class="pick">
+    <p id="pickLevel"></p>
+    <h2 id="pickName"></h2>
+    <p id="pickInfo"></p>
+    <button id="play" class="primary" data-text="play"></button>
+  </div>
+  <ol id="levels"></ol>
+</main>
+
+<main id="game">
+  <aside>
+    <button id="back" data-text="allLevels"></button>
+    <div class="title"><p id="lvl"></p><h2 id="name"></h2></div>
+    <canvas id="goal" role="img"></canvas>
+    <dl>
+      <div><dt data-text="moves"></dt><dd id="moves">0</dd></div>
+      <div><dt data-text="target"></dt><dd id="par"></dd></div>
+      <div><dt data-text="best"></dt><dd id="best"></dd></div>
+      <div><dt data-text="time"></dt><dd id="time"></dd></div>
+    </dl>
+  </aside>
+  <div id="stage"><p id="hint" role="status"></p></div>
+  <nav>
+    <button id="undo" data-text="undo"></button>
+    <button id="restart" data-text="restart"></button>
+    <button id="demo"></button>
+    <button id="gameSettings" data-text="settings"></button>
+  </nav>
+  <p class="keys" data-text="keys"></p>
+</main>
+
+<section id="dialog" role="dialog" aria-labelledby="dTitle" hidden>
+  <h2 id="dTitle"></h2>
+  <p id="dText"></p>
+  <p id="dScore"></p>
+  <div class="row"><button id="dMain" class="primary"></button><button id="dAlt"></button></div>
+</section>
+
+<dialog id="settings" class="window" aria-labelledby="sTitle">
+  <h2 id="sTitle" data-text="settings"></h2>
+  <label class="check"><span data-text="music"></span><input type="checkbox" id="music" class="switch"></label>
+  <label class="check"><span data-text="musicVolume"></span><input type="range" id="volume" min="5" max="100" step="5"></label>
+  <label class="check"><span data-text="sounds"></span><input type="checkbox" id="sounds" class="switch"></label>
+  <label class="check"><span data-text="timed"></span><input type="checkbox" id="timed" class="switch"></label>
+  <div class="check"><span data-text="chooseLanguage"></span><div id="languages" role="group"></div></div>
+  <form method="dialog"><button class="primary" data-text="done"></button></form>
+</dialog>
+
+<dialog id="about" class="window" aria-labelledby="aTitle">
+  <h2 id="aTitle">Kovalent</h2>
+  <p><span data-text="version"></span> <span id="version"></span></p>
+  <p data-text="aboutGame"></p>
+  <p data-text="aboutAtomix"></p>
+  <p data-text="aboutLicense"></p>
+  <p><a href="https://github.com/igorlovric/kovalent" target="_blank" rel="noopener" data-text="source"></a></p>
+  <form method="dialog"><button class="primary" data-text="close"></button></form>
+</dialog>
+
+<noscript>This game needs JavaScript.</noscript>
+<script src="js/three.min.js"></script>
+<script src="js/i18n.js"></script>
+<script src="js/levels.js"></script>
+<script src="js/sound.js"></script>
+<script src="js/music.js"></script>
+<script src="js/game.js"></script>
+</body>
+</html>
