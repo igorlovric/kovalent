@@ -2,7 +2,7 @@
 'use strict';
 
 // The first two numbers are the author's call; the last one goes up with every saved change.
-const VERSION = '1.0.6';
+const VERSION = '1.0.7';
 
 const $ = id => document.getElementById(id);
 const DIRS = { U: [0, -1], R: [1, 0], D: [0, 1], L: [-1, 0] };
@@ -634,17 +634,21 @@ function menuTexts() {
   showDifficulty($('pickDifficulty'), l);
   $('pickInfo').textContent = b ? T.pickSolved(T.count(b.moves), parOf(l)) : T.pickTarget(T.count(parOf(l)));
   levels.forEach((l, i) => {
-    const li = $('levels').children[i], card = li.firstChild;
-    li.className = save.best[l.id] ? 'done' : '';
+    const card = $('levels').children[i].firstChild;
     card.toggleAttribute('aria-current', i === chosen);
-    card.querySelector('span').textContent = `${i + 1}. ${nameOf(l)}`;
-    showDifficulty(card.lastChild, l);
+    card.querySelector('.name').textContent = nameOf(l);
+    card.querySelector('.badge').toggleAttribute('hidden', !save.best[l.id]);
+    card.querySelector('.badge').setAttribute('aria-label', T.solvedBadge);
+    showDifficulty(card.querySelector('small'), l);
   });
 }
 function buildMenu() {
   levels.forEach((l, i) => {
-    const li = document.createElement('li'), b = document.createElement('button'), c = document.createElement('canvas');
-    b.append(c, document.createElement('span'), document.createElement('small')); li.append(b); $('levels').append(li);
+    const li = document.createElement('li');
+    li.innerHTML = `<button><span class="number">${i + 1}</span><canvas></canvas><span class="name"></span><small></small>
+      <svg class="badge" role="img" viewBox="0 0 24 24" hidden><circle cx="12" cy="12" r="12"/><path d="m6.8 12.4 3.6 3.6 6.8-7.4"/></svg></button>`;
+    $('levels').append(li);
+    const b = li.firstChild, c = b.querySelector('canvas');
     b.onclick = () => { if (i === chosen) openLevel(i); else { choose(i); Sound.pick(); } };
     snapshot(l, c, 120, 80, 27);
   });
