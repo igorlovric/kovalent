@@ -2,7 +2,7 @@
 'use strict';
 
 // The first two numbers are the author's call; the last one goes up with every saved change.
-const VERSION = '1.0.9';
+const VERSION = '1.0.10';
 
 const $ = id => document.getElementById(id);
 const DIRS = { U: [0, -1], R: [1, 0], D: [0, 1], L: [-1, 0] };
@@ -343,13 +343,17 @@ function snapshot(level, canvas, cssW, cssH, maxScale) {
   thumbCam.position.set(0, dist * Math.cos(0.12), dist * Math.sin(0.12));
   thumbCam.lookAt(0, 0, 0);
   thumbCam.updateProjectionMatrix();
-  renderer.setPixelRatio(1);
-  renderer.setSize(W, H, false);
+  // drawn in a corner of the main canvas, because resizing it for every picture is slow; the next frame paints over it
+  const main = renderer.domElement;
+  renderer.setViewport(0, 0, W / dpr, H / dpr);
+  renderer.setScissor(0, 0, W / dpr, H / dpr);
+  renderer.setScissorTest(true);
   renderer.render(show.scene, thumbCam);
+  renderer.setScissorTest(false);
+  renderer.setViewport(0, 0, innerWidth, innerHeight);
   canvas.width = W; canvas.height = H;
-  canvas.getContext('2d').drawImage(renderer.domElement, 0, 0);
+  canvas.getContext('2d').drawImage(main, 0, main.height - H, W, H, 0, 0, W, H);
   show.scene.remove(mol);
-  resize();
 }
 
 /* ================= game flow ================= */
@@ -608,7 +612,7 @@ $('dAlt').onclick = () => dAlt();
 
 /* ---------- menu ---------- */
 
-let chosen = 0;
+let chosen = 0, thumbs = [];     // thumbs: level cards still waiting for their picture
 function openMenu() {
   hideDialog();
   tweens.length = 0;
@@ -648,9 +652,8 @@ function buildMenu() {
     li.innerHTML = `<button><span class="number">${i + 1}</span><canvas></canvas><span class="name"></span><small></small>
       <svg class="badge" role="img" viewBox="0 0 24 24" hidden><circle cx="12" cy="12" r="12"/><path d="m6.8 12.4 3.6 3.6 6.8-7.4"/></svg></button>`;
     $('levels').append(li);
-    const b = li.firstChild, c = b.querySelector('canvas');
+    const b = li.firstChild;
     b.onclick = () => { if (i === chosen) openLevel(i); else { choose(i); Sound.pick(); } };
-    snapshot(l, c, 120, 80, 27);
   });
   $('play').onclick = () => openLevel(chosen);
   // the mouse wheel scrolls the strip sideways
@@ -658,6 +661,28 @@ function buildMenu() {
     if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) { e.preventDefault(); $('levels').scrollLeft += e.deltaY; }
   }, { passive: false });
 }
+
+// Draws card pictures for the given time, so that the page never freezes while it makes all of them
+function drawThumbs(ms) {
+  const end = performance.now() + ms;
+  while (thumbs.length && performance.now() < end) {
+    const i = thumbs.shift();
+    snapshot(levels[i], $('levels').children[i].querySelector('canvas'), 120, 80, 27);
+  }
+}
+// The loading screen stays until the menu is drawn and every card in view has its picture
+function reveal() {
+  if (levels.length - thumbs.length < Math.min(levels.length, Math.ceil(innerWidth / 100))) return;
+  const splash = $('splash');
+  loading = false;
+  lobby.molecule.grow = 0;
+  $('menu').inert = false;
+  splash.classList.add('done');
+  setTimeout(() => { splash.remove(); shownAt = performance.now(); }, 350);
+}
+// A tap made on the loading screen can arrive late, once the menu is there; it must not start a level blindly
+let shownAt = Infinity;
+$('menu').addEventListener('click', e => { if (e.timeStamp < shownAt) e.stopPropagation(); }, true);
 
 /* ---------- settings ---------- */
 
@@ -825,7 +850,7 @@ stage.addEventListener('pointercancel', () => { drag = null; });
 
 const ARROWS = { ArrowUp: 'U', ArrowRight: 'R', ArrowDown: 'D', ArrowLeft: 'L' };
 addEventListener('keydown', e => {
-  if (e.ctrlKey || e.metaKey || e.altKey || $('settings').open || $('about').open) return;
+  if ($('splash') || e.ctrlKey || e.metaKey || e.altKey || $('settings').open || $('about').open) return;
   if (G.mode === 'menu') {
     const d = { ArrowLeft: -1, ArrowRight: 1 }[e.key];
     if (d) { e.preventDefault(); choose((chosen + d + levels.length) % levels.length, true); }
@@ -866,7 +891,7 @@ addEventListener('resize', () => {
   snapshot(G.level, $('goal'), r.width, r.height, 62);
 });
 
-let prev = 0, spin = 0;
+let prev = 0, spin = 0, loading = true;
 function step(dt) {
   for (const t of [...tweens]) {
     if (!tweens.includes(t)) continue;      // removed mid-frame
@@ -905,7 +930,9 @@ function loop(now) {
   const dt = Math.min(0.05, (now - prev) / 1000);
   prev = now;
   step(dt);
+  if (thumbs.length) drawThumbs(loading ? 40 : 6);
   draw();
+  if (loading) reveal();
   requestAnimationFrame(loop);
 }
 
@@ -915,6 +942,7 @@ buildLobby();
 buildMenu();
 setLanguage(save.lang);
 openMenu();
+thumbs = levels.map((_, i) => i).sort((a, b) => Math.abs(a - chosen) - Math.abs(b - chosen));   // nearest cards first
 for (const type of ['pointerup', 'keydown']) addEventListener(type, () => { if (navigator.userActivation?.isActive ?? true) Music.start(); });
 requestAnimationFrame(loop);
 

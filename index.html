@@ -24,7 +24,13 @@
 </svg>
 <canvas id="gl" aria-hidden="true"></canvas>
 
-<main id="menu">
+<!-- covers the page until the game is ready; game.js removes it -->
+<div id="splash">
+  <div class="molecule" aria-hidden="true"><i></i><i></i><i></i></div>
+  <p>Kovalent</p>
+</div>
+
+<main id="menu" inert>
   <div class="top">
     <p id="progress"></p>
     <div class="row">
@@ -103,7 +109,7 @@
   <form method="dialog"><button class="primary" data-text="close"></button></form>
 </dialog>
 
-<noscript>This game needs JavaScript.</noscript>
+<noscript><p class="err">This game needs JavaScript.</p></noscript>
 <script src="js/three.min.js"></script>
 <script src="js/i18n.js"></script>
 <script src="js/levels.js"></script>
