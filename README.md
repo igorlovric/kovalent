@@ -12,11 +12,11 @@ Push an atom and it slides until it hits a wall or another atom. It cannot stop 
 
 It starts simple, with the three atoms of water. By the time you reach the fourteen atoms of butane, you will be planning many moves ahead.
 
-![Level 18, sulfuric acid, with the possible moves of the selected atom marked on the board](images/level.jpg)
+![Level 36, sulfuric acid, with the possible moves of the selected atom marked on the board](images/level.jpg)
 
 ## What's inside
 
-- 40 levels in four difficulties, from easy to expert, all unlocked from the start and all proven solvable
+- 60 levels in four difficulties, from easy to expert, all unlocked from the start and all proven solvable
 - A target number of moves for every level, and your personal best to beat
 - A short fact about each molecule you build
 - A countdown clock, which you can turn off
@@ -54,6 +54,8 @@ Kovalent is plain HTML, CSS and JavaScript. The only library is [three.js](https
 | `js/i18n.js` | Interface texts |
 | `js/music.js` | The music, written as notes and chords |
 | `js/sound.js` | Sound effects |
+| `js/sync.js` | Optional Google sign-in and syncing of results between devices |
+| `js/firebase-config.js`, `firestore.rules` | The Firebase project that stores the results, and who may read them |
 | `manifest.webmanifest`, `sw.js` | Installing the game and playing it offline |
 
 To add a language, translate one block in `js/i18n.js` and add the same language code to the names and facts in `js/levels.js`. A button for it appears in the settings automatically.

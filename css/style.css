@@ -100,6 +100,8 @@ label.check { cursor: pointer; }
 .window p { line-height: 1.5; margin-top: .7rem; }
 .window a { color: #17635a; text-underline-offset: 3px; }
 #languages { display: flex; gap: 6px; }
+#account { margin-top: .6rem; padding-top: .2rem; border-top: 1px solid #17322f33; }
+#account button { margin-top: .7rem; }
 #languages button[aria-pressed="true"] { --top: #2f8a7e; --face: #1f6a60; --edge: #0f3f39; color: #fffaf0; }
 
 /* ---------- game ---------- */

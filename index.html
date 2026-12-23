@@ -19,6 +19,7 @@
   <symbol id="i-stop" viewBox="0 0 24 24"><rect x="6.5" y="6.5" width="11" height="11" rx="1.5"/></symbol>
   <symbol id="i-settings" viewBox="0 0 24 24"><path d="M4 7h9m5 0h2M4 17h2m5 0h9"/><circle cx="15.5" cy="7" r="2.5"/><circle cx="8.5" cy="17" r="2.5"/></symbol>
   <symbol id="i-about" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 11.5V16M12 8v.1"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4.5 20c.6-4 3.6-6 7.5-6s6.9 2 7.5 6"/></symbol>
   <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></symbol>
 </svg>
 <canvas id="gl" aria-hidden="true"></canvas>
@@ -84,6 +85,11 @@
   <label class="check"><span data-text="sounds"></span><input type="checkbox" id="sounds" class="switch"></label>
   <label class="check"><span data-text="timed"></span><input type="checkbox" id="timed" class="switch"></label>
   <div class="check"><span data-text="chooseLanguage"></span><div id="languages" role="group"></div></div>
+  <div id="account" hidden>
+    <p id="accountText" role="status"></p>
+    <button id="signIn"><svg class="icon" aria-hidden="true"><use href="#i-user"/></svg><span data-text="signIn"></span></button>
+    <button id="signOut" hidden data-text="signOut"></button>
+  </div>
   <form method="dialog"><button class="primary" data-text="done"></button></form>
 </dialog>
 
@@ -104,5 +110,7 @@
 <script src="js/sound.js"></script>
 <script src="js/music.js"></script>
 <script src="js/game.js"></script>
+<script src="js/firebase-config.js"></script>
+<script src="js/sync.js"></script>
 </body>
 </html>

@@ -1,0 +1,14 @@
+rules_version = '2';
+
+// Kovalent: signed-in players can read and save only their own results.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /players/{uid} {
+      allow read: if request.auth != null && request.auth.uid == uid;
+      allow create, update: if request.auth != null && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['best'])
+        && request.resource.data.best is map
+        && request.resource.data.best.size() <= 1000;
+    }
+  }
+}

@@ -2,7 +2,7 @@
 'use strict';
 
 // The first two numbers are the author's call; the last one goes up with every saved change.
-const VERSION = '1.0.7';
+const VERSION = '1.0.9';
 
 const $ = id => document.getElementById(id);
 const DIRS = { U: [0, -1], R: [1, 0], D: [0, 1], L: [-1, 0] };
@@ -531,7 +531,7 @@ function finish() {
     const old = save.best[L.id];
     record = !!old && G.moves < old.moves;
     if (!old || G.moves < old.moves) save.best[L.id] = { moves: G.moves, time: Math.round(G.time) };
-    store();
+    store(); Sync.sync();
   }
   hud();
 

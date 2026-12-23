@@ -98,6 +98,28 @@ const LEVELS = [
     solution: '2,4D 2,6R 4,4D 6,5D 6,6L'
   },
   {
+    id: 'hlorovodonik', formula: 'HCl',
+    name: { en: "Hydrogen chloride", sr: "Hlorovodonik" },
+    fact: {
+      en: "Dissolved in water it is hydrochloric acid, the acid your stomach uses to digest food.",
+      sr: "Rastvoren u vodi je hlorovodonična kiselina, ista ona koja u želucu vari hranu."
+    },
+    atoms: 'H0,0 Cl1,0',
+    bonds: '0-1',
+    map: [
+      '########',
+      '#......#',
+      '#.#..#.#',
+      '##....##',
+      '##....##',
+      '#.#..#.#',
+      '#......#',
+      '########'
+    ],
+    start: '6,1 2,1',
+    solution: '6,1L 3,1D 2,1R 3,6U 6,1L'
+  },
+  {
     id: 'hocl', formula: 'HClO',
     name: { en: "Hypochlorous acid", sr: "Hipohlorasta kiselina" },
     fact: {
@@ -120,6 +142,28 @@ const LEVELS = [
     ],
     start: '4,4 6,1 7,3',
     solution: '4,4U 4,3R 5,3U 6,1R 7,3U 7,1L'
+  },
+  {
+    id: 'vodoniksulfid', formula: 'H2S',
+    name: { en: "Hydrogen sulfide", sr: "Vodonik-sulfid" },
+    fact: {
+      en: "This is what makes rotten eggs stink. Your nose notices even tiny amounts of it.",
+      sr: "Zbog njega smrde pokvarena jaja. Nos ga oseti i u sasvim malim količinama."
+    },
+    atoms: 'H0,0 S1,0 H1,1',
+    bonds: '0-1 1-2',
+    map: [
+      '########',
+      '#......#',
+      '#.####.#',
+      '#......#',
+      '#......#',
+      '#.####.#',
+      '#......#',
+      '########'
+    ],
+    start: '1,6 4,3 2,4',
+    solution: '1,6U 2,4L 1,1D 1,4R 4,3R 1,3R'
   },
   {
     id: 'amonijak', formula: 'NH3',
@@ -169,6 +213,29 @@ const LEVELS = [
     solution: '4,3U 4,2R 2,2R 5,5U 6,2U 6,4U 6,1L'
   },
   {
+    id: 'ugljendisulfid', formula: 'CS2',
+    name: { en: "Carbon disulfide", sr: "Ugljen-disulfid" },
+    fact: {
+      en: "It helps turn wood pulp into viscose fabric and cellophane.",
+      sr: "Uz njegovu pomoć se od drveta prave viskoza i celofan."
+    },
+    atoms: 'S0,0 C1,0 S2,0',
+    bonds: '0=1 1=2',
+    map: [
+      '########',
+      '#......#',
+      '#.#..#.#',
+      '##....##',
+      '#......#',
+      '##....##',
+      '#.#..#.#',
+      '#......#',
+      '########'
+    ],
+    start: '4,4 1,4 6,4',
+    solution: '1,4R 4,4D 6,4L 4,7L 4,4D 3,4D 1,7R'
+  },
+  {
     id: 'formaldehid', formula: 'CH2O',
     name: { en: "Formaldehyde", sr: "Formaldehid" },
     fact: {
@@ -216,6 +283,51 @@ const LEVELS = [
     ],
     start: '6,3 5,7 6,7 8,7 6,8',
     solution: '6,8R 6,7D 8,8L 6,8U 6,7R 6,3R 7,3D 5,7R'
+  },
+  {
+    id: 'fosfin', formula: 'PH3',
+    name: { en: "Phosphine", sr: "Fosfin" },
+    fact: {
+      en: "In 2020 astronomers reported it in the clouds of Venus. They still argue about whether it is really there.",
+      sr: "Astronomi su 2020. objavili da ga ima u oblacima Venere. I dalje se raspravljaju da li je zaista tamo."
+    },
+    atoms: 'H1,0 H0,1 P1,1 H2,1',
+    bonds: '0-2 1-2 2-3',
+    map: [
+      '#########',
+      '#.......#',
+      '#.#...#.#',
+      '#.#...#.#',
+      '#.#...#.#',
+      '#.#...#.#',
+      '#.......#',
+      '#########'
+    ],
+    start: '4,6 3,4 4,2 5,4',
+    solution: '4,6L 1,6U 5,4U 1,1R 3,4D 4,2D 5,1D 4,1D'
+  },
+  {
+    id: 'so3', formula: 'SO3',
+    name: { en: "Sulfur trioxide", sr: "Sumpor-trioksid" },
+    fact: {
+      en: "With water it turns into sulfuric acid. When that happens in the clouds, acid rain falls.",
+      sr: "Sa vodom pravi sumpornu kiselinu. Kad se to desi u oblacima, padaju kisele kiše."
+    },
+    atoms: 'O1,0 S1,1 O0,2 O2,2',
+    bonds: '0=1 1=2 1=3',
+    map: [
+      '########',
+      '#.#..#.#',
+      '#.#..#.#',
+      '#......#',
+      '#......#',
+      '#......#',
+      '#.#..#.#',
+      '#.#..#.#',
+      '########'
+    ],
+    start: '3,3 5,4 2,5 4,7',
+    solution: '5,4D 5,5L 3,3U 3,5U 3,2R 4,7U 2,5U 4,2L'
   },
   {
     id: 'peroksid', formula: 'H2O2',
@@ -289,6 +401,140 @@ const LEVELS = [
     ],
     start: '4,6 6,8 2,8 5,9 4,8 7,8',
     solution: '4,6D 2,8R 7,8D 7,9L 4,8D 4,9L 6,8L 3,8D 1,9R'
+  },
+  {
+    id: 'cijanogen', formula: 'C2N2',
+    name: { en: "Cyanogen", sr: "Cijanogen" },
+    fact: {
+      en: "It was found in the tail of Halley's Comet, so people panicked when Earth was about to pass through it in 1910.",
+      sr: "Otkriven je u repu Halejeve komete, pa je 1910. nastala panika kad je Zemlja trebalo da prođe kroz njega."
+    },
+    atoms: 'N0,0 C1,0 C2,0 N3,0',
+    bonds: '0#1 1-2 2#3',
+    map: [
+      '########',
+      '#..##..#',
+      '#......#',
+      '#......#',
+      '#......#',
+      '#......#',
+      '#..##..#',
+      '########'
+    ],
+    start: '2,3 4,5 4,3 6,3',
+    solution: '2,3R 4,3U 4,2L 6,3L 4,3U 4,2R 1,2R 4,5U 3,3U'
+  },
+  {
+    id: 'hlormetan', formula: 'CH3Cl',
+    name: { en: "Chloromethane", sr: "Hlormetan" },
+    fact: {
+      en: "Most of it in the air comes from nature: from the sea, plants and fungi that rot wood.",
+      sr: "U vazduh ga najviše ispušta priroda: more, biljke i gljive od kojih truli drvo."
+    },
+    atoms: 'H1,0 H0,1 C1,1 Cl2,1 H1,2',
+    bonds: '0-2 1-2 2-3 2-4',
+    map: [
+      '########',
+      '###..###',
+      '#......#',
+      '#......#',
+      '#......#',
+      '#......#',
+      '#......#',
+      '###..###',
+      '########'
+    ],
+    start: '2,3 2,4 2,6 6,4 4,5',
+    solution: '2,6R 2,4D 6,6L 6,4D 2,3D 2,5R 4,5D 4,7L 6,6L'
+  },
+  {
+    id: 'keten', formula: 'C2H2O',
+    name: { en: "Ketene", sr: "Keten" },
+    fact: {
+      en: "A very reactive gas. Factories use it to make an ingredient for aspirin.",
+      sr: "Vrlo reaktivan gas. U fabrikama se od njega pravi sastojak za aspirin."
+    },
+    atoms: 'H0,0 H0,2 C1,1 C2,1 O3,1',
+    bonds: '0-2 1-2 2=3 3=4',
+    map: [
+      '#########',
+      '#..#.#..#',
+      '#.......#',
+      '#.......#',
+      '#.......#',
+      '#.......#',
+      '#..#.#..#',
+      '#########'
+    ],
+    start: '3,3 3,5 6,6 1,3 6,4',
+    solution: '3,5L 3,3L 1,3D 1,4R 6,6U 6,5L 2,5U 5,4L 6,4L 2,3L'
+  },
+  {
+    id: 'dihlormetan', formula: 'CH2Cl2',
+    name: { en: "Dichloromethane", sr: "Dihlormetan" },
+    fact: {
+      en: "It boils at about 40 °C, so the warmth of a room is enough to keep a drinking bird toy bobbing.",
+      sr: "Ključa na oko 40 stepeni, pa pokreće igračku pticu koja se sama klanja i „pije“ vodu."
+    },
+    atoms: 'Cl1,0 H0,1 C1,1 Cl2,1 H1,2',
+    bonds: '0-2 1-2 2-3 2-4',
+    map: [
+      '#########',
+      '#..#.#..#',
+      '#..#.#..#',
+      '#.......#',
+      '#.......#',
+      '#.#...#.#',
+      '##.....##',
+      '#########'
+    ],
+    start: '1,3 3,6 4,4 6,4 4,2',
+    solution: '3,6U 3,3L 2,3D 4,2D 4,4L 1,3R 4,3D 6,4L 4,6U 4,5L'
+  },
+  {
+    id: 'ugljentetrahlorid', formula: 'CCl4',
+    name: { en: "Carbon tetrachloride", sr: "Ugljen-tetrahlorid" },
+    fact: {
+      en: "It was once used in fire extinguishers and for dry cleaning, until it proved harmful to the liver.",
+      sr: "Nekad je punio aparate za gašenje požara i čistio odeću, dok se nije pokazalo da oštećuje jetru."
+    },
+    atoms: 'Cl1,0 Cl0,1 C1,1 Cl2,1 Cl1,2',
+    bonds: '0-2 1-2 2-3 2-4',
+    map: [
+      '########',
+      '#......#',
+      '#......#',
+      '##....##',
+      '##....##',
+      '##....##',
+      '#......#',
+      '#......#',
+      '########'
+    ],
+    start: '5,7 3,6 4,1 5,5 1,7',
+    solution: '1,7R 5,5D 4,1D 5,6R 5,7U 6,6D 4,7R 6,7U 4,6R 3,6R 5,1D'
+  },
+  {
+    id: 'acetonitril', formula: 'C2H3N',
+    name: { en: "Acetonitrile", sr: "Acetonitril" },
+    fact: {
+      en: "A common laboratory solvent, also used in making synthetic DNA.",
+      sr: "Čest rastvarač u laboratorijama. Koristi se i kad se pravi veštačka DNK."
+    },
+    atoms: 'H1,0 H0,1 H1,2 C1,1 C2,1 N3,1',
+    bonds: '0-3 1-3 2-3 3-4 4#5',
+    map: [
+      '##########',
+      '#........#',
+      '##..#....#',
+      '#.......##',
+      '#.......##',
+      '##..#....#',
+      '#........#',
+      '##########'
+    ],
+    start: '3,2 7,5 1,4 3,5 4,3 6,3',
+    solution: '6,3R 7,5U 7,4L 3,5U 3,2L 2,4U 2,2R 4,3D 1,4R 4,4U 7,3L'
   },
   {
     id: 'hloroform', formula: 'CHCl3',
@@ -366,6 +612,74 @@ const LEVELS = [
     solution: '5,5U 4,4R 2,3R 5,1D 7,3L 6,7U 5,3U 5,1L 3,1D 4,2L 3,2D 3,4R'
   },
   {
+    id: 'glioksal', formula: 'C2H2O2',
+    name: { en: "Glyoxal", sr: "Glioksal" },
+    fact: {
+      en: "Resins made from it keep cotton shirts from wrinkling.",
+      sr: "Od njega se prave smole zbog kojih se pamučne košulje manje gužvaju."
+    },
+    atoms: 'O1,0 H0,1 C1,1 C2,1 H3,1 O2,2',
+    bonds: '0=2 1-2 2-3 3-4 3=5',
+    map: [
+      '########',
+      '#.....##',
+      '#.....##',
+      '#....#.#',
+      '#.#..#.#',
+      '#.#....#',
+      '##.....#',
+      '##.....#',
+      '########'
+    ],
+    start: '5,2 1,4 1,2 3,6 3,3 3,4',
+    solution: '3,3R 1,2D 3,4R 3,6U 1,3R 5,2L 1,4U 3,1D 3,3L 4,4L 1,2R 3,2D'
+  },
+  {
+    id: 'vinilhlorid', formula: 'C2H3Cl',
+    name: { en: "Vinyl chloride", sr: "Vinil-hlorid" },
+    fact: {
+      en: "Linked into long chains it becomes PVC, the plastic of water pipes and vinyl records.",
+      sr: "Povezan u dugačke lance postaje PVC, plastika od koje su vodovodne cevi i gramofonske ploče."
+    },
+    atoms: 'H0,0 H0,2 C1,1 C2,1 H3,0 Cl3,2',
+    bonds: '0-2 1-2 2=3 3-4 3-5',
+    map: [
+      '########',
+      '#..##..#',
+      '#......#',
+      '#......#',
+      '#......#',
+      '#......#',
+      '#..##..#',
+      '########'
+    ],
+    start: '2,1 2,5 1,5 6,3 5,1 4,4',
+    solution: '2,1D 2,5D 4,4R 6,4D 6,3D 1,5R 5,1D 2,6U 5,5L 6,6L 6,5L 2,5D'
+  },
+  {
+    id: 'metantiol', formula: 'CH4S',
+    name: { en: "Methanethiol", sr: "Metantiol" },
+    fact: {
+      en: "It smells of rotten cabbage, and it is one of the causes of bad breath.",
+      sr: "Miriše na truli kupus i jedan je od uzroka lošeg zadaha."
+    },
+    atoms: 'H1,0 H0,1 C1,1 H1,2 S2,1 H3,0',
+    bonds: '0-2 1-2 2-3 2-4 4-5',
+    map: [
+      '########',
+      '##....##',
+      '##....##',
+      '#......#',
+      '#......#',
+      '#......#',
+      '##....##',
+      '##....##',
+      '########'
+    ],
+    start: '2,2 2,5 3,7 6,4 4,3 6,5',
+    solution: '2,2D 6,4L 4,3R 6,5U 6,4L 3,4D 3,7L 2,5L 6,3D 2,7U 6,5L 3,6L'
+  },
+  {
     id: 'mravlja', formula: 'CH2O2',
     name: { en: "Formic acid", sr: "Mravlja kiselina" },
     fact: {
@@ -413,6 +727,97 @@ const LEVELS = [
     ],
     start: '4,3 5,8 6,7 6,2 5,6 8,5',
     solution: '5,6R 9,6U 8,5R 6,7R 5,8D 5,10R 4,3U 6,10U 6,2R 9,5U 7,7U 9,2L 4,1R'
+  },
+  {
+    id: 'formamid', formula: 'CH3NO',
+    name: { en: "Formamide", sr: "Formamid" },
+    fact: {
+      en: "Heated with certain minerals it forms building blocks of RNA, so it may have played a part in the origin of life.",
+      sr: "Kad se greje uz neke minerale, daje gradivne delove RNK, pa je možda imao ulogu u nastanku života."
+    },
+    atoms: 'O1,0 C1,1 H0,2 N2,2 H3,2 H2,3',
+    bonds: '0=1 1-2 1-3 3-4 3-5',
+    map: [
+      '#########',
+      '#.......#',
+      '##.....##',
+      '#.......#',
+      '#.......#',
+      '##.....##',
+      '#.......#',
+      '#########'
+    ],
+    start: '7,6 4,3 3,3 6,2 6,4 1,6',
+    solution: '7,6L 2,6U 4,3D 1,6R 3,6U 6,4U 4,6U 6,3L 3,3L 4,1D 4,2L 6,2L 3,2D'
+  },
+  {
+    id: 'teflon', formula: 'C2F4',
+    name: { en: "Tetrafluoroethylene", sr: "Tetrafluoroetilen" },
+    fact: {
+      en: "Linked into long chains it becomes Teflon, which was discovered by accident in 1938.",
+      sr: "Povezan u dugačke lance postaje teflon, koji je otkriven slučajno, 1938. godine."
+    },
+    atoms: 'F0,0 F0,2 C1,1 C2,1 F3,0 F3,2',
+    bonds: '0-2 1-2 2=3 3-4 3-5',
+    map: [
+      '#########',
+      '#...#...#',
+      '#.......#',
+      '##.....##',
+      '##.....##',
+      '#.......#',
+      '#...#...#',
+      '#########'
+    ],
+    start: '6,2 2,4 3,1 4,2 6,6 4,4',
+    solution: '4,2D 3,1L 1,1D 4,4R 6,4U 6,2L 2,4U 2,2U 6,3L 6,6U 6,1L 4,3U 1,2R'
+  },
+  {
+    id: 'propin', formula: 'C3H4',
+    name: { en: "Propyne", sr: "Propin" },
+    fact: {
+      en: "Part of a gas mixture for welding metal. It has also been found in the atmosphere of Jupiter.",
+      sr: "Deo je gasne smeše za zavarivanje metala. Pronađen je i u atmosferi Jupitera."
+    },
+    atoms: 'H1,0 H0,1 H1,2 C1,1 C2,1 C3,1 H4,1',
+    bonds: '0-3 1-3 2-3 3-4 4#5 5-6',
+    map: [
+      '#########',
+      '#.......#',
+      '#.......#',
+      '###...###',
+      '###...###',
+      '#.......#',
+      '#.......#',
+      '#########'
+    ],
+    start: '3,5 1,6 3,3 4,1 2,1 4,5 6,6',
+    solution: '6,6U 3,5U 2,1R 3,4R 4,1D 4,5R 3,3D 3,1D 4,4L 3,5R 3,4D 1,6R 2,6U 5,4L'
+  },
+  {
+    id: 'sf6', formula: 'SF6',
+    name: { en: "Sulfur hexafluoride", sr: "Sumpor-heksafluorid" },
+    fact: {
+      en: "It is about five times heavier than air and makes your voice deep, the opposite of helium.",
+      sr: "Oko pet puta je teži od vazduha i od njega glas postaje dubok, suprotno od helijuma."
+    },
+    atoms: 'F0,0 F2,0 F0,1 S1,1 F2,1 F0,2 F2,2',
+    bonds: '0-3 1-3 2-3 3-4 3-5 3-6',
+    map: [
+      '########',
+      '#......#',
+      '#.#..#.#',
+      '#......#',
+      '#......#',
+      '#.#..#.#',
+      '#......#',
+      '#......#',
+      '#.#..#.#',
+      '#......#',
+      '########'
+    ],
+    start: '1,7 6,6 1,2 3,8 3,1 1,4 3,3',
+    solution: '3,3D 3,8D 1,7R 3,7D 3,9L 1,4D 2,7U 1,9R 6,9U 1,2D 6,7L 3,1D 6,6L 2,6L'
   },
   {
     id: 'sumporna', formula: 'H2SO4',
@@ -514,6 +919,54 @@ const LEVELS = [
     ],
     start: '2,6 7,5 5,5 5,3 5,9 5,7 5,8 7,7',
     solution: '2,6D 5,7U 5,8U 5,7L 5,6D 5,5D 5,3D 5,9R 3,7R 2,7R 6,9U 5,8R 6,1D 7,7R 7,5D'
+  },
+  {
+    id: 'etilenoksid', formula: 'C2H4O',
+    name: { en: "Ethylene oxide", sr: "Etilen-oksid" },
+    fact: {
+      en: "Hospitals use it to sterilize instruments that cannot stand high heat.",
+      sr: "Njime se u bolnicama sterilišu instrumenti koji ne podnose visoku temperaturu."
+    },
+    atoms: 'H1,0 H2,0 H0,1 C1,1 C2,1 H3,1 O1,2',
+    bonds: '0-3 1-4 2-3 3-4 4-5 3-6 4-6',
+    map: [
+      '########',
+      '#......#',
+      '##....##',
+      '##....##',
+      '#......#',
+      '#......#',
+      '##....##',
+      '##....##',
+      '#......#',
+      '########'
+    ],
+    start: '6,1 3,5 2,8 2,1 6,4 4,4 4,7',
+    solution: '3,5U 6,1L 4,1D 4,7U 2,1D 4,3L 2,7U 4,4U 6,4L 3,1D 2,8U 2,5L 4,1D 4,5L 1,5U'
+  },
+  {
+    id: 'glikolaldehid', formula: 'C2H4O2',
+    name: { en: "Glycolaldehyde", sr: "Glikolaldehid" },
+    fact: {
+      en: "The simplest relative of sugar. It has been found in a gas cloud near the center of the Milky Way.",
+      sr: "Najjednostavniji rođak šećera. Pronađen je u oblaku gasa blizu centra Mlečnog puta."
+    },
+    atoms: 'H0,1 O1,1 C2,1 H2,0 H2,2 C3,1 O4,0 H4,2',
+    bonds: '0-1 1-2 2-3 2-4 2-5 5=6 5-7',
+    map: [
+      '########',
+      '#.#....#',
+      '#......#',
+      '#.....##',
+      '#..##..#',
+      '#..##..#',
+      '#.....##',
+      '#......#',
+      '#.#....#',
+      '########'
+    ],
+    start: '5,8 1,1 1,5 3,3 2,7 3,1 5,1 5,3',
+    solution: '5,3L 5,8U 1,1D 5,2L 3,1R 3,3U 1,5R 2,5U 4,1D 2,7U 2,3R 4,3R 2,2R 1,4R 2,4U'
   },
   {
     id: 'sircetna', formula: 'C2H4O2',

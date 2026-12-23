@@ -4,7 +4,8 @@
 const CACHE = 'kovalent';
 const FILES = [
   './', 'manifest.webmanifest', 'css/style.css', 'icons/icon-192.png',
-  'js/three.min.js', 'js/i18n.js', 'js/levels.js', 'js/sound.js', 'js/music.js', 'js/game.js'
+  'js/three.min.js', 'js/i18n.js', 'js/levels.js', 'js/sound.js', 'js/music.js', 'js/game.js',
+  'js/firebase-config.js', 'js/sync.js'
 ];
 
 self.addEventListener('install', e => {
